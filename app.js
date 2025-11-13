@@ -52,8 +52,9 @@ app.use(methodOverride("_method"));
 
 // Root route for testing server — returns a simple message
 app.get("/", (req, res) => {
-  res.send("Server Working Noice !");
+  res.redirect("/signUp");
 });
+
 
 const ExpressError = require("./utils/ExpressError.js");
 const ejsMate = require("ejs-mate");
