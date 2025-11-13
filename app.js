@@ -123,7 +123,7 @@ passport.deserializeUser(User.deserializeUser());
 //   res.send(newUser);
 // });
 app.use((req, res, next) => {
-  res.locals.currentUser = req.user;
+  res.locals.currentUser = req.user || null;
   next();
 });
 
