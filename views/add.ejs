@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("./includes/head.ejs") %>
+    <link rel="stylesheet" href="/add.css" />
+  </head>
+
+  <body>
+    <%- include("./includes/navbar.ejs") %>
+
+    <div class="container mt-4 ml-5">
+      <h2>Add a New Listing</h2>
+      <form
+        action="/listings"
+        method="POST"
+        class="row g-3 needs-validation ml-5 "
+        novalidate
+        enctype="multipart/form-data"
+      >
+        <!-- Title -->
+        <div class="col-md-6">
+          <label for="title" class="form-label">Title</label>
+          <input type="text"class="form-control"id="title"
+            name="title"
+            required
+          />
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a title.</div>
+        </div>
+          
+        <!-- Description -->
+        <div class="col-md-12">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            class="form-control"
+            id="description"
+            name="description"
+            rows="3"
+            required
+          ></textarea>
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a description.</div>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="col-md-6">
+          <label for="image" class="form-label">Upload Image</label>
+          <input type="file" class="form-control" id="image" name="listing[image]" required />
+        </div>
+
+        <!-- Price -->
+        <div class="col-md-4">
+          <label for="price" class="form-label">Price (₹)</label>
+          <input
+            type="text"
+            class="form-control"
+            id="price"
+            name="price"
+            required
+          />
+          <div class="invalid-feedback">Please enter a price.</div>
+          <div class="valid-feedback">Noice.</div>
+        </div>
+
+        <!-- Location -->
+        <div class="col-md-6">
+          <label for="location" class="form-label">Location</label>
+          <input
+            type="text"
+            class="form-control"
+            id="location"
+            name="location"
+            required
+          />
+          <div class="invalid-feedback">Please enter a location.</div>
+        </div>
+
+        <!-- Country -->
+        <div class="col-md-6">
+          <label for="country" class="form-label">Country</label>
+          <input
+            type="text"
+            class="form-control"
+            id="country"
+            name="country"
+            required
+          />
+          <div class="invalid-feedback">Please enter a country.</div>
+        </div>
+
+      
+
+        <!-- Submit Button -->
+        <div class="col-12">
+          <button class="btn btn-primary" type="submit">Submit Listing</button>
+        </div>
+      </form>
+    </div>
+
+    <%- include("./includes/footer.ejs") %>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap Form Validation Script -->
+
+<script src="/js/script.js"></script>
+
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("./includes/head.ejs") %>
+    <link rel="stylesheet" href="/show.css" />
+  </head>
+  <body>
+    <%- include("./includes/navbar.ejs") %>
+    <%- include("./includes/flash.ejs") %>
+    <div class="container">
+      <img src="<%= listing.image.url %>" alt="Listing Image" class="listing-image" />
+      <h1 class="title"><%= listing.title %></h1>
+      <p class="location"><%= listing.location %>, <%= listing.country %></p>
+      <p class="price">₹<%= listing.price %> / night</p>
+      <p class="description"><%= listing.description %></p>
+
+      <!-- <a href="/listings/<%= listing._id %>/delete" class="btn delete-btn">Delete</a> -->
+      <br />
+      <% 
+      console.log("CURRENT USER : ",currentUser);
+      %>
+
+       <% if(currentUser._id.equals(listing.owner._id)) { %>
+      <div class="card-actions">
+        <a href="/listings/<%= listing.id %>/edit" class="btn edit-btn">Edit</a>
+        <a href="/listings/<%= listing._id %>/delete" class="btn delete-btn"
+          >Delete</a
+        >
+      </div>
+      <% } else { %>
+        <p>You are not owner of listing, So you can't edit or delete it.</p>
+
+      <% } %> 
+      <hr />
+
+        <h5 class="owner-name">Hosted by: <%= listing.owner.username %></h5>
+        <p class="owner-email">Contact: <%= listing.owner.email %></p>
+      <br />
+      <!-- <a href="/listing" class="back-link">← Back to Listings</a> -->
+    </div>
+
+    <!--  --><!--  --><!--  --><!--  --><!--  -->
+    <!--  Add Review -->
+    <hr />
+    <!-- Before adding a review Check if user is logged in -->
+    <div class="container col-8 offset-3">
+    <% if (currentUser) { %>
+    
+      <form
+        action="/listings/<%= listing._id %>/review"
+        method="POST"
+        class="needs-validation"
+        novalidate
+      >
+        <label for="rating" class="form-label">Give Rating 1-5</label>
+        <input type="range" id="rating" name="review[rating]" min="1" max="5" />
+
+        <div class="mb-3 mt-3">
+          <label for="comment" class="form-label">Leave a comment:</label>
+          <input
+            type="text"
+            id="comment"
+            name="review[comment]"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a comment.</div>
+        </div>
+
+        <button class="btn btn-primary">Submit</button>
+      </form>
+      <% } %>
+  
+    </div>
+
+
+    <hr />
+
+   
+
+    <!--  -->
+    <h2 class="mt-4 mb-4 text-center text-primary fw-bold">Reviews</h2>
+    <div class="row">
+      <% if(listing.review.length === 0){ %>
+      <h4 class="text-muted text-center">No reviews yet!</h4>
+      <% } %> <% for(let review of listing.review) { %>
+      <div class="col-md-5 offset-md-1 mb-4">
+        <div class="card border-0 shadow-sm rounded-3">
+          <div class="card-body">
+            <!-- Reviewer info -->
+
+            <p><b>@<%= review.author.username%></b></p>
+            <!-- Rating + Date -->
+            <p class="mb-2">
+              <% for (let i = 1; i <= 5; i++) { %> <% if (i <= review.rating) {
+              %>
+              <i class="bi bi-star-fill text-warning"></i>
+              <% } else { %>
+              <i class="bi bi-star text-warning"></i>
+              <% } %> <% } %>
+
+              <small class="text-muted ms-2">
+                <%= new Date(review.date).toLocaleString('en-US', { month:
+                'long', year: 'numeric' }) %>
+              </small>
+            </p>
+
+
+            <!-- Review Text -->
+            <p class="card-text text-secondary"><%= review.comment %></p>
+
+            <!-- Delete Button -->
+           <% if(currentUser._id.equals(review.author._id)) { %>
+            <form
+              action="/listings/<%=listing.id%>/review/<%=review.id%>?_method=DELETE"
+              method="POST"
+            >
+              <button
+                class="btn btn-secondary"
+                onclick="deleteReview('<%= review._id %>')"
+              >
+                Delete
+              </button>
+            </form>
+            <% } else { %>
+              <p>You are not author of review, So you can't delete it.</p>
+            <% } %>
+        
+          </div>
+        </div>
+      </div>
+      <% } %>
+    </div>
+    
+    <%- include("./includes/footer.ejs") %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/script.js"></script>
+  </body>
+</html>

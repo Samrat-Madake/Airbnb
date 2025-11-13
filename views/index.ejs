@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("./includes/head.ejs") %>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body>
+    <%- include("./includes/navbar.ejs") %>
+    <%- include("./includes/flash.ejs") %>
+    
+   <style>
+  #filters {
+    display: flex;
+    gap: 1rem; /* space between filter buttons */
+    flex-wrap: wrap;
+    margin: 1rem 4rem; /* spacing to match card layout */
+  }
+
+  .filter {
+    display: flex;
+    flex-direction: column; /* icon above text */
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(188, 188, 188, 0.15);
+  }
+
+  .filter i {
+    font-size: 1.4rem;
+    /* color: #ff385c;  */
+    /* margin-bottom: 0.3rem; */
+  }
+
+  .filter p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+  }
+
+  /* Align the whole filter row similar to the card container */
+  .scroll-container {
+    margin: 0 2rem;
+  }
+</style>
+
+    <div id="filters">
+      <div class="filter">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Rooms</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p>Iconic City</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-mountain"></i></div>
+        <p>Mountains</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+        <p>Beach</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-tents"></i></div>
+        <p>Camping</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+        <p>Beach</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-tractor"></i></div>
+        <p>Farms</p>
+      </div>
+
+    </div>
+    <h2 class="section-title">Popular Stays</h2>
+    <div class="scroll-container">
+
+      <% for (const obj of data) { %>
+      <div class="listing-card">
+        <a href="/listings/<%= obj.id %>" class="card-link">
+          <!-- Image -->
+          <div class="image-wrapper">
+            <img src="<%= obj.image.url %>" alt="Image" class="card-image" />
+          </div>
+          <!-- Card Content -->
+          <div class="card-content">
+            <p class="title"><%= obj.title %></p>
+            <p class="location"><%= obj.location %>, <%= obj.country %></p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <p class="price">₹<%= obj.price %> for 1 night</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <% } %>
+    </div>
+
+    <%- include("./includes/footer.ejs") %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+  

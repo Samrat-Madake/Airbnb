@@ -1,0 +1,94 @@
+/* ---------- Global ---------- */
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: #fafafa;
+  /* padding: 40px 20px; */
+  color: #222;
+}
+
+/* ---------- Container ---------- */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ---------- Form ---------- */
+form {
+  background: #fff;
+  padding: 35px 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Headings */
+h2 {
+  font-weight: 700;
+  margin-bottom: 28px;
+  text-align: center;
+  font-size: 1.6rem;
+  color: #333;
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  display: inline-block;
+  color: #444;
+}
+
+/* Inputs & Textareas */
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #ff5a5f;
+  box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.15);
+  outline: none;
+}
+
+/* Feedback messages */
+.valid-feedback,
+.invalid-feedback {
+  font-size: 0.85rem;
+}
+
+/* ---------- Button ---------- */
+button {
+  background-color: #ff5a5f;
+  color: #fff;
+  border: none;
+  padding: 12px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+  display: inline-block;
+}
+
+button:hover {
+  background-color: #e04850;
+  transform: translateY(-1px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 576px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  form {
+    padding: 25px 20px;
+  }
+}

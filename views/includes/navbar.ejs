@@ -1,0 +1,84 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top border-bottom">
+  <div class="container py-1">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="/listings">
+      Airbnb
+      <i class="fa-brands fa-airbnb fa-bounce ms-1 text-danger"></i>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Content -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Left: Explore -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" href="/listings">Explore</a>
+        </li>
+      </ul>
+
+      <!-- Center: Search Bar -->
+      <form class="d-flex mx-lg-3 my-2 my-lg-0" role="search">
+        <input
+          class="form-control me-2"
+          type="search"
+          placeholder="Search destinations..."
+          aria-label="Search"
+          style="min-width: 200px"
+        />
+        <button class="btn btn-outline-danger" type="submit">Search</button>
+      </form>
+
+      <!-- Right: Auth + Actions -->
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" href="/listings/new">
+            <i class="fa-solid fa-plus me-1"></i> Add Listing
+          </a>
+        </li>
+
+        <% if (!currentUser) { %>
+          <!-- Guest View -->
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="/login">Log in</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-danger text-white fw-semibold" href="/signUp">
+              Sign up
+            </a>
+          </li>
+        <% } else { %>
+          <!-- Logged-in View -->
+          <li class="nav-item d-flex align-items-center">
+            <div
+              class="profile-icon d-flex justify-content-center align-items-center bg-danger text-white rounded-circle"
+              style="width: 32px; height: 32px; font-size: 16px;"
+            >
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <a
+              class="nav-link ms-2 fw-semibold text-dark"
+              href="/logout"
+              style="transition: color 0.2s;"
+              onmouseover="this.style.color='#dc3545'"
+              onmouseout="this.style.color='black'"
+            >
+              Log out
+            </a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

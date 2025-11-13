@@ -1,0 +1,92 @@
+/* ---------- Global ---------- */
+body {
+  background-color: #fafafa;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #222;
+}
+
+/* Section title */
+.section-title {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 40px auto 25px;
+  padding: 0 4%;
+  color: #222;
+}
+
+/* ---------- Grid ---------- */
+.scroll-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+  padding: 0 4% 60px;          /* <- gives left/right margin like Airbnb */
+  box-sizing: border-box;
+}
+
+/* ---------- Card ---------- */
+.listing-card {
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* ---------- Image ---------- */
+.image-wrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.listing-card:hover .card-image {
+  transform: scale(1.06);
+}
+
+/* ---------- Content ---------- */
+.card-content {
+  padding: 14px 16px 18px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+  color: #222;
+}
+
+.location {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0;
+  color: #222;
+}
+
+.rating {
+  font-size: 0.85rem;
+  color: #444;
+}
